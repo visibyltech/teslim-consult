@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Shield, Landmark, LineChart, Cpu, Building2, BriefcaseBusiness, ChevronRight } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { ImageWithFallback } from '../components/ImageWithFallback';
@@ -25,6 +26,9 @@ export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }
   const hero = cmsBlocks.hero || DEFAULT_CMS_BLOCKS.hero;
   const financingNotice = cmsBlocks.financing_notice || DEFAULT_CMS_BLOCKS.financing_notice;
   const featured = properties.slice(0, 6);
+  const heroSlides = [MEDIA.heroExecutive, MEDIA.highbridgeTwinGate, MEDIA.imoleGardens, MEDIA.visibylStudio];
+  const [heroSlide, setHeroSlide] = useState(0);
+  useEffect(() => { const timer = window.setInterval(() => setHeroSlide((s) => (s + 1) % heroSlides.length), 4500); return () => window.clearInterval(timer); }, []);
 
   return (
     <div className="bg-[#080807]">
@@ -96,9 +100,9 @@ export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex items-end justify-between gap-5 mb-8"><div><p className="text-[10px] sm:text-xs tracking-[.22em] uppercase text-[#8D6B27] mb-3">Featured opportunities</p><h2 className="font-display text-3xl sm:text-5xl">Property & Product Catalogue</h2><p className="text-sm text-[#625C50] mt-3">Browse available properties and enquire about a suitable payment plan.</p></div><button onClick={() => onNavigate('properties')} className="hidden sm:inline-flex text-sm text-[#7A5A1E] items-center gap-2 whitespace-nowrap cursor-pointer">View all properties <ArrowRight className="w-4 h-4"/></button></div>
           <div className="flex gap-4 overflow-x-auto pb-5 snap-x snap-mandatory product-carousel">
-            {featured.map((prop) => <article key={prop.id} className="min-w-[250px] sm:min-w-[290px] max-w-[290px] snap-start bg-white border border-black/10 shadow-sm">
-              <div className="relative h-44 overflow-hidden"><ImageWithFallback src={prop.imageUrl} alt={prop.name} className="w-full h-full object-cover"/><span className="absolute top-3 left-3 bg-black/75 text-[#E5C878] text-[10px] px-3 py-1">{prop.plotSize}</span></div>
-              <div className="p-5"><p className="text-[10px] uppercase tracking-wide text-[#756B5A]">{prop.location}</p><h3 className="font-display text-2xl mt-1">{prop.name}</h3><p className="text-lg font-semibold text-[#8D6B27] mt-2">{formatNaira(prop.price)}</p>{prop.monthlyPlanLabel && <p className="text-xs text-[#625C50] mt-1">{prop.monthlyPlanLabel}</p>}<button onClick={() => onSelectProperty(prop.id)} className="mt-5 w-full border border-[#8D6B27]/50 py-2.5 text-xs font-semibold hover:bg-[#171612] hover:text-white transition-colors cursor-pointer">View details & enquire</button></div>
+            {featured.map((prop) => <article key={prop.id} className="min-w-[175px] sm:min-w-[195px] max-w-[195px] snap-start bg-white border border-black/10 shadow-sm">
+              <div className="relative h-32 sm:h-36 overflow-hidden"><ImageWithFallback src={prop.imageUrl} alt={prop.name} className="w-full h-full object-cover"/><span className="absolute top-3 left-3 bg-black/75 text-[#E5C878] text-[10px] px-3 py-1">{prop.plotSize}</span></div>
+              <div className="p-3.5"><p className="text-[9px] uppercase tracking-wide text-[#756B5A]">{prop.location}</p><h3 className="font-display text-lg sm:text-xl mt-1 leading-tight">{prop.name}</h3><p className="text-sm font-semibold text-[#8D6B27] mt-2">{formatNaira(prop.price)}</p>{prop.monthlyPlanLabel && <p className="text-xs text-[#625C50] mt-1">{prop.monthlyPlanLabel}</p>}<button onClick={() => onSelectProperty(prop.id)} className="mt-3 w-full border border-[#8D6B27]/50 py-2 text-[10px] font-semibold hover:bg-[#171612] hover:text-white transition-colors cursor-pointer">View details & enquire</button></div>
             </article>)}
           </div>
           <p className="text-[10px] tracking-wide text-[#817969] text-right">Swipe sideways to browse properties →</p>
