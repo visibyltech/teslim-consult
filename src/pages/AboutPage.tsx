@@ -23,9 +23,14 @@ export function AboutPage({ cmsBlocks, onNavigate }: AboutPageProps) {
             <h1 className="font-display text-4xl sm:text-6xl text-[#F6F4EE] leading-[1.08] mb-6" style={{ textWrap: 'balance' }}>
               {about.headline}
             </h1>
-            <p className="text-base text-[#D1CBC0] leading-relaxed max-w-2xl mb-8">
-              {about.body}
+            <p className="text-base text-[#D1CBC0] leading-relaxed max-w-2xl mb-5">
+              My work sits at the intersection of infrastructure, property development, innovation, human behaviour and asset protection—where real estate promotes acquisitions, technology improves operations, psychology enhances decision-making and customer engagement, and business strategy drives measurable commercial results. I also help people protect the assets they acquire and maintain peace of mind against future events through insurance.
             </p>
+            <p className="text-sm text-[#BEB8AA] leading-relaxed max-w-2xl mb-8">
+              Across industries, I have contributed to projects involving investment attraction, business ecosystem development, digital transformation, technology implementation, strategic partnerships, customer acquisition, asset protection and enterprise sales. My approach combines market research, operational strategy, digital systems and relationship-driven business development to solve practical problems.
+            </p>
+            <p className="text-xs tracking-[0.18em] uppercase text-[#DFBE73] mb-3">Professional Headline</p>
+            <p className="text-sm text-[#F6F4EE] leading-relaxed max-w-2xl mb-8">Real Estate Development Strategist | Technology & Digital Transformation Consultant | Business Development Executive | Applied Psychology for Sales, Leadership & Customer Experience | Insurance Advisory</p>
             <button
               onClick={() => onNavigate('contact')}
               className="gold-button px-7 py-3 text-sm font-semibold rounded-sm inline-flex items-center gap-2 cursor-pointer"
