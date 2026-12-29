@@ -115,6 +115,20 @@ export function HighbridgePage({
         </div>
       </section>
 
+        <section className="mb-16 border border-[#C8A24D]/35 bg-[#10100E] overflow-hidden">
+          <div className="grid lg:grid-cols-2">
+            <div className="min-h-[260px]"><ImageWithFallback src={MEDIA.highbridgeTwinGate} alt="Iseyin Hills & Resorts mixed-use destination" className="w-full h-full object-cover"/></div>
+            <div className="p-7 sm:p-9"><p className="text-xs tracking-[.2em] uppercase text-[#DFBE73] mb-3">Featured Destination · Iseyin, Oyo State</p><h2 className="font-display text-3xl sm:text-4xl text-[#F6F4EE] mb-4">Iseyin Hills & Resorts</h2><p className="text-sm text-[#BEB8AA] leading-relaxed mb-6">Iseyin Hills & Resorts is more than just land. It is being planned as a mixed-use destination where people can live, work, relax, invest and do business.</p>
+              <div className="grid sm:grid-cols-2 gap-5 text-sm text-[#D1CBC0]">
+                <div><h3 className="text-[#DFBE73] font-semibold mb-2">Residential</h3><p>Residential plots · 2-bedroom bungalows · 3-bedroom bungalows · Future serviced residences</p></div>
+                <div><h3 className="text-[#DFBE73] font-semibold mb-2">Commercial</h3><p>Aso-Oke Market · Shops · Retail spaces · Artisan areas</p></div>
+                <div><h3 className="text-[#DFBE73] font-semibold mb-2">Hospitality</h3><p>Hotel · Hotel suites · Executive chalets · Future luxury villas · Short-let accommodation</p></div>
+                <div><h3 className="text-[#DFBE73] font-semibold mb-2">Business</h3><p>Conference Centre · Meeting facilities · Event spaces · Exhibition spaces</p></div>
+                <div className="sm:col-span-2"><h3 className="text-[#DFBE73] font-semibold mb-2">Lifestyle</h3><p>Sports Centre · Isimi Park & Gardens · Amusement Park · Àtòkè Cultural Restaurant</p></div>
+              </div><p className="text-xs text-[#E8CE8B] mt-6">The idea is to create one destination with different activities that support each other.</p>
+            </div>
+          </div>
+        </section>
       {/* Offerings showcase */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-16">
