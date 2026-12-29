@@ -32,39 +32,24 @@ export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }
 
   return (
     <div className="bg-[#080807]">
-      <section className="relative overflow-hidden border-b border-[#C8A24D]/20">
+            <section className="relative overflow-hidden border-b border-[#C8A24D]/20 min-h-[390px] sm:min-h-[430px] lg:min-h-[470px]">
         <div className="absolute inset-0">
-          <ImageWithFallback src={MEDIA.heroExecutive} alt="Premium business district" className="w-full h-full object-cover object-center opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080807] via-[#080807]/90 to-[#080807]/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/30" />
+          {heroSlides.map((src, i) => <div key={src} className={`absolute inset-0 transition-opacity duration-1000 ${i === heroSlide ? 'opacity-100' : 'opacity-0'}`}><ImageWithFallback src={src} alt="Teslim Cosanostra business and property showcase" className="w-full h-full object-cover object-center" /></div>)}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/75 via-[#080807]/45 to-[#080807]/20" /><div className="absolute inset-0 bg-gradient-to-t from-[#080807]/55 via-transparent to-[#080807]/15" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-[1.25fr_.75fr] gap-10 items-center">
-          <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
-            <div className="inline-flex items-center gap-3 border border-[#C8A24D]/35 bg-black/30 px-4 py-2 mb-7">
-              <span className="w-2 h-2 rounded-full bg-[#DFBE73]" />
-              <span className="text-[10px] sm:text-xs tracking-[.22em] uppercase text-[#DFBE73]">Strategy · Insight · Transformation</span>
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-9 sm:py-12 lg:py-14 flex flex-col justify-center min-h-[390px] sm:min-h-[430px] lg:min-h-[470px]">
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }} className="max-w-4xl">
+            <div className="inline-flex items-center gap-3 border border-[#C8A24D]/45 bg-black/35 backdrop-blur px-3 py-1.5 mb-4 sm:mb-5"><span className="w-2 h-2 rounded-full bg-[#DFBE73]" /><span className="text-[9px] sm:text-xs tracking-[.2em] uppercase text-[#DFBE73]">Strategy · Insight · Transformation</span></div>
+            <h1 className="font-display text-[#F8F5EC] leading-[1.02] tracking-tight max-w-3xl mb-5" style={{ fontSize: 'clamp(2.15rem, 5vw, 4.2rem)', textWrap: 'balance' }}>Strategic Advisory, Real Estate & Digital Transformation</h1>
+            <div className="flex flex-wrap gap-2.5 mb-5">
+              <button onClick={() => onNavigate('consulting')} className="gold-button px-4 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">Consulting <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button>
+              <button onClick={() => onNavigate('properties')} className="gold-button px-4 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">Brit Properties <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button>
+              <button onClick={() => onNavigate('highbridge')} className="gold-button px-4 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">Highbridge <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button>
+              <button onClick={() => onNavigate('insurance')} className="gold-button px-4 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">Insurance <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button>
+              <button onClick={() => onNavigate('tech')} className="gold-button px-4 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">Visibyl Tech <ArrowRight className="inline w-3.5 h-3.5 ml-1"/></button>
+              <button onClick={() => onNavigate('financing')} className="border border-[#DFBE73]/70 bg-black/45 px-4 py-2.5 text-xs sm:text-sm text-white hover:bg-[#C8A24D] hover:text-black transition-colors cursor-pointer">BNPL & Pay Small Small</button>
             </div>
-            <h1 className="font-display text-[#F8F5EC] leading-[1.03] tracking-tight max-w-3xl mb-6" style={{ fontSize: 'clamp(2.7rem, 6vw, 5.2rem)', textWrap: 'balance' }}>
-              {hero.headline}
-            </h1>
-            <p className="text-sm sm:text-lg leading-relaxed text-[#D2CBBE] max-w-2xl mb-9">{hero.body}</p>
-            <div className="flex flex-wrap gap-3">
-              <button onClick={() => onNavigate('about')} className="gold-button px-6 py-3.5 text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
-                Explore All Businesses <ArrowRight className="w-4 h-4" />
-              </button>
-              <button onClick={() => onNavigate('contact')} className="border border-white/25 bg-white/5 px-6 py-3.5 text-sm text-white hover:border-[#DFBE73] hover:text-[#DFBE73] transition-colors cursor-pointer">
-                Schedule Consultation
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-xs text-[#C7BDA9]">
-              <span>Real Estate & Investment</span><span>Business Advisory</span><span>Digital Transformation</span>
-            </div>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, delay: .12 }} className="hidden sm:flex justify-center lg:justify-end">
-            <div className="max-w-[360px] w-full p-2 bg-black/55 border border-[#C8A24D]/35 shadow-2xl backdrop-blur-sm">
-              <BrandMark variant="full" className="w-full aspect-square" />
-              <div className="px-4 pb-4 pt-2 text-center text-[10px] tracking-[.28em] text-[#DFBE73]">TESLIM COSANOSTRA CONSULT</div>
-            </div>
+            <div className="flex items-center gap-2" aria-label="Hero slideshow controls">{heroSlides.map((_,i)=><button key={i} onClick={()=>setHeroSlide(i)} aria-label={`Show slide ${i+1}`} className={`h-1.5 rounded-full transition-all ${i===heroSlide?'w-8 bg-[#DFBE73]':'w-3 bg-white/50'}`}/>)}</div>
           </motion.div>
         </div>
       </section>
