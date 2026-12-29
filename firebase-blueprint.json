@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user profile without PII fields.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record accessible only by owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "company": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Privileged admin membership marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Brit Properties real estate listing managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 140 },
+        "state": { "type": "string", "maxLength": 80 },
+        "plotSize": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "monthlyPlan": { "type": "number" },
+        "titleDoc": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Available", "Limited Plots", "Sold Out"] },
+        "summary": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "location", "price", "plotSize", "status", "summary", "updatedAt"]
+    },
+    "InvestmentOffering": {
+      "title": "InvestmentOffering",
+      "description": "Highbridge Group investment offering managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Commercial", "Buy2Flip", "Mixed-Use Resort"] },
+        "minimumAmount": { "type": "number" },
+        "advertisedReturnNote": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Open", "By Request", "Closed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "minimumAmount", "status", "updatedAt"]
+    },
+    "InsurancePlan": {
+      "title": "InsurancePlan",
+      "description": "Heirs Insurance advisory product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 140 },
+        "monthlyPrice": { "type": "number" },
+        "coverSummary": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Active", "Custom Quote"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "coverSummary", "status", "updatedAt"]
+    },
+    "CmsContent": {
+      "title": "CmsContent",
+      "description": "Admin-editable site copy sections.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "headline": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "headline", "body", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer consulting, property, insurance, or contact enquiry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "division": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "responded", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "division", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PropertyReservation": {
+      "title": "PropertyReservation",
+      "description": "Brit Properties inspection booking or plot reservation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyName": { "type": "string", "maxLength": 140 },
+        "requestType": { "type": "string", "enum": ["inspection", "reservation"] },
+        "plots": { "type": "number" },
+        "paymentOption": { "type": "string", "enum": ["outright", "bnpl", "pay_small_small"] },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "quotedAmount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "scheduled", "reserved", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "propertyId", "propertyName", "requestType", "plots", "paymentOption", "quotedAmount", "status", "createdAt", "updatedAt"]
+    },
+    "InvestmentApplication": {
+      "title": "InvestmentApplication",
+      "description": "Highbridge Group investment application with mandatory risk disclosure confirmation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offeringId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "offeringName": { "type": "string", "maxLength": 160 },
+        "locationTier": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "tenureMonths": { "type": "number" },
+        "advertisedRatePercent": { "type": "number" },
+        "commissionPercent": { "type": "number" },
+        "riskDisclosureAccepted": { "type": "boolean" },
+        "paymentOption": { "type": "string", "enum": ["outright", "pay_small_small"] },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "approved", "active", "matured", "declined"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "offeringId", "offeringName", "amount", "tenureMonths", "riskDisclosureAccepted", "status", "createdAt", "updatedAt"]
+    },
+    "InsuranceApplication": {
+      "title": "InsuranceApplication",
+      "description": "Heirs Insurance policy application.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planName": { "type": "string", "maxLength": 140 },
+        "beneficiaryName": { "type": "string", "maxLength": 120 },
+        "assetOrVehicleRef": { "type": "string", "maxLength": 160 },
+        "paymentFrequency": { "type": "string", "enum": ["monthly", "annual", "pay_small_small"] },
+        "estimatedPremium": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "underwriting", "active", "declined"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planName", "beneficiaryName", "paymentFrequency", "estimatedPremium", "status", "createdAt", "updatedAt"]
+    },
+    "TechOrder": {
+      "title": "TechOrder",
+      "description": "Visibyl Technologies package order or custom quotation request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderType": { "type": "string", "enum": ["package", "quotation"] },
+        "packageName": { "type": "string", "maxLength": 140 },
+        "sector": { "type": "string", "maxLength": 100 },
+        "businessName": { "type": "string", "maxLength": 140 },
+        "amount": { "type": "number" },
+        "paymentOption": { "type": "string", "enum": ["outright", "bnpl", "pay_small_small"] },
+        "requirements": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["submitted", "quoted", "in_progress", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderType", "packageName", "sector", "businessName", "amount", "paymentOption", "status", "createdAt", "updatedAt"]
+    },
+    "BnplApplication": {
+      "title": "BnplApplication",
+      "description": "Buy Now Pay Later financing application requiring provider approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemCategory": { "type": "string", "maxLength": 80 },
+        "itemTitle": { "type": "string", "maxLength": 160 },
+        "requestedAmount": { "type": "number" },
+        "tenorMonths": { "type": "number" },
+        "monthlyIncome": { "type": "number" },
+        "employmentStatus": { "type": "string", "maxLength": 80 },
+        "providerName": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending_provider_review", "under_verification", "approved", "declined", "disbursed"] },
+        "decisionNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemCategory", "itemTitle", "requestedAmount", "tenorMonths", "monthlyIncome", "employmentStatus", "providerName", "status", "createdAt", "updatedAt"]
+    },
+    "InstallmentPlan": {
+      "title": "InstallmentPlan",
+      "description": "Pay Small Small configurable installment plan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemCategory": { "type": "string", "maxLength": 80 },
+        "itemTitle": { "type": "string", "maxLength": 160 },
+        "totalAmount": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly"] },
+        "installmentCount": { "type": "number" },
+        "installmentAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceAmount": { "type": "number" },
+        "nextDueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "completed", "overdue", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemCategory", "itemTitle", "totalAmount", "depositAmount", "frequency", "installmentCount", "installmentAmount", "paidAmount", "balanceAmount", "status", "createdAt", "updatedAt"]
+    },
+    "InstallmentLedgerEntry": {
+      "title": "InstallmentLedgerEntry",
+      "description": "Individual installment ledger entry and receipt record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sequence": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["scheduled", "pending_verification", "verified", "overdue"] },
+        "gatewayReference": { "type": "string", "maxLength": 120 },
+        "receiptNumber": { "type": "string", "maxLength": 80 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "sequence", "dueDate", "amount", "status", "createdAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Gateway payment transaction record verified by backend.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reference": { "type": "string", "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gateway": { "type": "string", "enum": ["paystack", "flutterwave"] },
+        "purpose": { "type": "string", "maxLength": 160 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["NGN"] },
+        "status": { "type": "string", "enum": ["initialized", "pending_verification", "verified", "failed"] },
+        "receiptNumber": { "type": "string", "maxLength": 80 },
+        "verifiedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "gateway", "purpose", "amount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User or admin alert notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile without sensitive PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document strictly restricted to owner and admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role membership records."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Brit Properties estate catalogue."
+    },
+    "/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentOffering" },
+      "description": "Highbridge Group investment catalogue."
+    },
+    "/insurancePlans/{planId}": {
+      "schema": { "$ref": "#/entities/InsurancePlan" },
+      "description": "Heirs Insurance product catalogue."
+    },
+    "/cmsPages/{slug}": {
+      "schema": { "$ref": "#/entities/CmsContent" },
+      "description": "CMS-editable content blocks."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer and lead enquiries."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/PropertyReservation" },
+      "description": "Property inspection bookings and reservations."
+    },
+    "/investmentApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/InvestmentApplication" },
+      "description": "Highbridge investment applications."
+    },
+    "/insuranceApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/InsuranceApplication" },
+      "description": "Heirs Insurance policy applications."
+    },
+    "/techOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/TechOrder" },
+      "description": "Visibyl Technologies orders and quotations."
+    },
+    "/bnplApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/BnplApplication" },
+      "description": "Buy Now Pay Later financing applications."
+    },
+    "/installmentPlans/{planId}": {
+      "schema": { "$ref": "#/entities/InstallmentPlan" },
+      "description": "Pay Small Small installment plans."
+    },
+    "/installmentPlans/{planId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/InstallmentLedgerEntry" },
+      "description": "Installment ledger schedule and receipts."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Paystack and Flutterwave payment records."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Customer and admin notifications."
+    }
+  }
+}
