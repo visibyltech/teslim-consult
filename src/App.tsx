@@ -24,7 +24,7 @@ import { PortalPage } from './pages/PortalPage';
 import { AdminPage } from './pages/AdminPage';
 
 export default function App() {
-  const [route, setRoute] = useState<RouteView>('home');
+  const [route, setRoute] = useState<RouteView>(() => (window.history.state?.teslimRoute as RouteView) || 'home');
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
   const [financingPrefill, setFinancingPrefill] = useState<FinancingPrefill | null>(null);
 
@@ -82,7 +82,21 @@ export default function App() {
     return unsub;
   }, []);
 
+  useEffect(() => {
+    if (!window.history.state?.teslimRoute) window.history.replaceState({ ...(window.history.state || {}), teslimRoute: route }, '', window.location.href);
+    const handlePopState = (event: PopStateEvent) => {
+      const previousRoute = (event.state?.teslimRoute as RouteView) || 'home';
+      setRoute(previousRoute);
+      setSelectedPropertyId(event.state?.selectedPropertyId || null);
+      setFinancingPrefill(event.state?.financingPrefill || null);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   function navigate(target: RouteView) {
+    window.history.pushState({ ...(window.history.state || {}), teslimRoute: target, selectedPropertyId: target === 'properties' ? selectedPropertyId : null }, '', window.location.href);
     setRoute(target);
     if (target !== 'properties') setSelectedPropertyId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -94,12 +108,14 @@ export default function App() {
   }
 
   function handleSelectProperty(propertyId: string) {
+    window.history.pushState({ ...(window.history.state || {}), teslimRoute: 'properties', selectedPropertyId: propertyId }, '', window.location.href);
     setSelectedPropertyId(propertyId);
     setRoute('properties');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function handleStartFinancing(prefill: FinancingPrefill) {
+    window.history.pushState({ ...(window.history.state || {}), teslimRoute: 'financing', financingPrefill: prefill }, '', window.location.href);
     setFinancingPrefill(prefill);
     setRoute('financing');
     window.scrollTo({ top: 0, behavior: 'smooth' });
