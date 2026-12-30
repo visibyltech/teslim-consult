@@ -105,7 +105,7 @@ export async function ensureUserDocuments(user: {
   const privateRef = doc(db, 'users', user.uid, 'private', 'info');
   const displayName = (user.displayName || user.email?.split('@')[0] || 'Client').slice(0, 120);
   const isBootstrappedAdmin =
-    user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
   try {
     const snap = await getDoc(userRef);
