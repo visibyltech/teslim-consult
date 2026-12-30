@@ -31,7 +31,7 @@ export function PaymentModal({
   onRequireAuth,
   onPaymentRecorded,
 }: PaymentModalProps) {
-  const [gateway, setGateway] = useState<PaymentGateway>('paystack');
+  const gateway: PaymentGateway = 'paystack';
   const [config, setConfig] = useState<GatewayConfigResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ type: 'error' | 'info' | 'success'; text: string; url?: string } | null>(null);
@@ -53,7 +53,7 @@ export function PaymentModal({
 
     setBusy(true);
     setNotice(null);
-    const reference = generateReference(gateway === 'paystack' ? 'PSK' : 'FLW');
+    const reference = generateReference('PSK');
 
     try {
       const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : undefined;
@@ -109,7 +109,7 @@ export function PaymentModal({
 
       setNotice({
         type: 'success',
-        text: `Checkout initialized with reference ${result.reference || reference}. Proceed securely via ${gateway === 'paystack' ? 'Paystack' : 'Flutterwave'}.`,
+        text: `Checkout initialized with reference ${result.reference || reference}. Proceed securely via Paystack.`,
         url: result.authorizationUrl,
       });
     } catch (err) {
@@ -147,36 +147,9 @@ export function PaymentModal({
           </span>
         </div>
 
-        <p className="text-xs text-[#BEB8AA] mb-2">Select Payment Gateway</p>
-        <div className="grid grid-cols-2 gap-3 mb-5">
-          <button
-            type="button"
-            onClick={() => setGateway('paystack')}
-            className={`p-3.5 text-left border transition-colors cursor-pointer ${
-              gateway === 'paystack'
-                ? 'border-[#C8A24D] bg-[#C8A24D]/10 text-[#F6F4EE]'
-                : 'border-white/10 bg-[#141414] text-[#BEB8AA] hover:border-white/30'
-            }`}
-          >
-            <div className="text-sm font-semibold">Paystack</div>
-            <div className="text-[11px] mt-0.5 text-[#BEB8AA]">
-              {config?.paystackConfigured ? 'Keys configured' : 'Credentials required'}
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setGateway('flutterwave')}
-            className={`p-3.5 text-left border transition-colors cursor-pointer ${
-              gateway === 'flutterwave'
-                ? 'border-[#C8A24D] bg-[#C8A24D]/10 text-[#F6F4EE]'
-                : 'border-white/10 bg-[#141414] text-[#BEB8AA] hover:border-white/30'
-            }`}
-          >
-            <div className="text-sm font-semibold">Flutterwave</div>
-            <div className="text-[11px] mt-0.5 text-[#BEB8AA]">
-              {config?.flutterwaveConfigured ? 'Keys configured' : 'Credentials required'}
-            </div>
-          </button>
+        <div className="mb-5 border border-[#C8A24D]/40 bg-[#C8A24D]/10 p-4 text-sm text-[#DFBE73]">
+          Paystack secure checkout
+          <p className="text-xs text-[#BEB8AA] mt-1">{config?.paystackConfigured ? 'Payment service is configured.' : 'Payment service is currently unavailable. Please contact support.'}</p>
         </div>
 
         {notice && (
@@ -218,7 +191,7 @@ export function PaymentModal({
             disabled={busy}
             className="flex-1 gold-button py-3 px-5 text-sm font-semibold rounded-sm disabled:opacity-60 cursor-pointer"
           >
-            {busy ? 'Initializing...' : user ? `Proceed with ${gateway === 'paystack' ? 'Paystack' : 'Flutterwave'}` : 'Sign In to Pay'}
+            {busy ? 'Initializing...' : user ? 'Proceed with Paystack' : 'Sign In to Pay'}
           </button>
           <button
             type="button"
