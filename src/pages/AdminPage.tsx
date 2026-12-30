@@ -28,7 +28,8 @@ type AdminTab =
   | 'tech'
   | 'enquiries'
   | 'payments'
-  | 'cms'\n  | 'divisionProducts';
+  | 'cms'
+  | 'divisionProducts';
 
 interface AdminPageProps {
   user: UserProfile | null;
