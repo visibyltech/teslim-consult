@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Download, RefreshCw, Database, Trash2, CheckCircle2 } from 'lucide-react';
+import { Download, RefreshCw, Trash2, CheckCircle2, Pencil, Upload } from 'lucide-react';
 import {
   adminDeleteProperty,
   adminSaveCmsBlock,
   adminSaveProperty,
-  adminSeedCatalogAndCms,
   adminUpdateRecordStatus,
   adminVerifyInstallmentPayment,
   loadAdminUsers,
@@ -67,7 +66,8 @@ export function AdminPage({
   const [expandedPlan, setExpandedPlan] = useState<string | null>(null);
   const [ledgerRows, setLedgerRows] = useState<DocRow[]>([]);
 
-  // Property creation form
+  // Property form stays collapsed until admin opens it.
+  const [propertyFormOpen, setPropertyFormOpen] = useState(false);
   const [propForm, setPropForm] = useState({
     id: '',
     name: '',
@@ -153,20 +153,6 @@ export function AdminPage({
     );
   }
 
-  async function handleSeedCatalog() {
-    setBusy(true);
-    setNotice('');
-    try {
-      await adminSeedCatalogAndCms();
-      onRefreshCatalog();
-      setNotice('Default catalogue and website content restored.');
-    } catch (err) {
-      setNotice(err instanceof Error ? err.message : 'Seeding failed.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function handleSaveProperty(e: React.FormEvent) {
     e.preventDefault();
     if (!propForm.name.trim() || !propForm.location.trim()) return;
@@ -177,7 +163,8 @@ export function AdminPage({
         id: propForm.id || propForm.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       });
       onRefreshCatalog();
-      setNotice(`Saved estate "${propForm.name}".`);
+      setNotice(`${propForm.id ? 'Updated' : 'Saved'} estate "${propForm.name}".`);
+      setPropertyFormOpen(false);
       setPropForm({
         id: '',
         name: '',
@@ -253,14 +240,6 @@ export function AdminPage({
             <p className="text-xs text-[#BEB8AA] mt-1">Administrator account: {user.email}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <button
-              onClick={() => void handleSeedCatalog()}
-              disabled={busy}
-              className="px-4 py-2 text-xs border border-[#C8A24D]/45 text-[#DFBE73] hover:bg-[#C8A24D]/10 inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Database className="w-3.5 h-3.5" />
-              <span>Seed Default Catalog & CMS</span>
-            </button>
             <button
               onClick={() => void loadAll()}
               className="px-3.5 py-2 text-xs border border-white/15 text-[#F6F4EE] inline-flex items-center gap-1.5 cursor-pointer"
@@ -382,8 +361,19 @@ export function AdminPage({
         {/* Properties CRUD */}
         {tab === 'properties' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <form onSubmit={handleSaveProperty} className="lg:col-span-5 bg-[#0E0E0E] border border-[#C8A24D]/30 p-6 space-y-3">
-              <h2 className="font-display text-2xl text-[#F6F4EE] mb-2">Add / Update Estate</h2>
+            <div className="lg:col-span-5 space-y-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setPropForm({ id: '', name: '', location: '', state: 'Lagos', plotSize: '400sqm', price: 2_000_000, monthlyPlan: 0, titleDoc: 'Survey & Deed of Assignment', status: 'Available', summary: '', imageUrl: MEDIA.imoleGardens });
+                  setPropertyFormOpen((open) => !open);
+                }}
+                className="w-full gold-button py-3 text-sm font-semibold rounded-sm cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                <Upload className="w-4 h-4" /> Upload Products
+              </button>
+              {propertyFormOpen && <form onSubmit={handleSaveProperty} className="bg-[#0E0E0E] border border-[#C8A24D]/30 p-6 space-y-3">
+              <h2 className="font-display text-2xl text-[#F6F4EE] mb-2">{propForm.id ? "Edit Product / Estate" : "Add Product / Estate"}</h2>
               <input
                 type="text"
                 required
@@ -443,9 +433,11 @@ export function AdminPage({
                 className="w-full bg-[#151515] border border-white/15 px-3 py-2 text-xs text-[#F6F4EE]"
               />
               <button type="submit" className="w-full gold-button py-2.5 text-xs font-semibold rounded-sm cursor-pointer">
-                Save Property
+                {busy ? "Saving…" : propForm.id ? "Update Product" : "Save Product"}
               </button>
-            </form>
+              <button type="button" onClick={() => setPropertyFormOpen(false)} className="w-full px-4 py-2 text-xs border border-white/15 text-[#BEB8AA] cursor-pointer">Cancel</button>
+            </form>}
+            </div>
 
             <div className="lg:col-span-7 space-y-3">
               {properties.map((p) => (
@@ -456,13 +448,23 @@ export function AdminPage({
                       {p.location} · {formatNaira(p.price)} · {p.status}
                     </p>
                   </div>
-                  <button
-                    onClick={() => void adminDeleteProperty(p.id).then(onRefreshCatalog)}
-                    className="p-2 text-red-300 hover:text-red-200 cursor-pointer"
-                    aria-label={`Delete ${p.name}`}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPropForm({ id: p.id, name: p.name, location: p.location, state: p.state || 'Lagos', plotSize: p.plotSize || '400sqm', price: p.price, monthlyPlan: p.monthlyPlan || 0, titleDoc: p.titleDoc || 'Survey & Deed of Assignment', status: p.status, summary: p.summary || '', imageUrl: p.imageUrl || MEDIA.imoleGardens });
+                        setPropertyFormOpen(true);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="p-2 text-[#DFBE73] hover:text-[#F6F4EE] cursor-pointer"
+                      aria-label={`Edit ${p.name}`}
+                    ><Pencil className="w-4 h-4" /></button>
+                    <button
+                      onClick={() => void adminDeleteProperty(p.id).then(onRefreshCatalog)}
+                      className="p-2 text-red-300 hover:text-red-200 cursor-pointer"
+                      aria-label={`Delete ${p.name}`}
+                    ><Trash2 className="w-4 h-4" /></button>
+                  </div>
                 </div>
               ))}
             </div>
