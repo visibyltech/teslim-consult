@@ -13,7 +13,8 @@ import {
 import { fetchGatewayConfig, type GatewayConfigResponse } from '../lib/payments';
 import { exportRowsToCsv, formatNaira, formatStatusLabel } from '../lib/format';
 import { DEFAULT_CMS_BLOCKS, MEDIA } from '../data/catalog';
-import type { CmsBlock, PropertyItem, RouteView, UserProfile } from '../types/domain';\nimport { DivisionProductsManager } from './DivisionProductsManager';
+import type { CmsBlock, PropertyItem, RouteView, UserProfile } from '../types/domain'; 
+import { DivisionProductsManager } from './DivisionProductsManager';
 
 type AdminTab =
   | 'overview'
