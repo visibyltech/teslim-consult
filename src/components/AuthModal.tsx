@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { X, AlertCircle, Eye, EyeOff, LoaderCircle } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { registerWithEmail, signInWithEmail } from '../lib/firebase';
 
@@ -65,6 +65,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
       <div className="w-full max-w-md bg-[#0E0E0E] border border-[#C8A24D]/30 p-7 relative">
         <button
           onClick={onClose}
+          disabled={busy}
           aria-label="Close sign in dialog"
           className="absolute top-4 right-4 text-[#BEB8AA] hover:text-[#F6F4EE] p-1 cursor-pointer"
         >
@@ -86,6 +87,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
         <div className="flex gap-1 p-1 bg-[#171717] mb-4">
           <button
             type="button"
+            disabled={busy}
             onClick={() => { setMode('signin'); setError(''); }}
             className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${mode === 'signin' ? 'bg-[#070707] text-[#DFBE73]' : 'text-[#BEB8AA] hover:text-[#F6F4EE]'}`}
           >
@@ -93,6 +95,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
           </button>
           <button
             type="button"
+            disabled={busy}
             onClick={() => { setMode('register'); setError(''); }}
             className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${mode === 'register' ? 'bg-[#070707] text-[#DFBE73]' : 'text-[#BEB8AA] hover:text-[#F6F4EE]'}`}
           >
@@ -109,6 +112,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required
+                disabled={busy}
                 placeholder="Adaeze Okafor"
                 className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
               />
@@ -121,6 +125,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              disabled={busy}
               placeholder="name@company.com"
               className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
             />
@@ -128,8 +133,8 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
           <div>
             <label className="block text-xs text-[#BEB8AA] mb-1">Password</label>
             <div className="relative">
-              <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} placeholder="Minimum 6 characters" className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 pr-12 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]" />
-              <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} title={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-[#BEB8AA] hover:text-[#DFBE73]">
+              <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required disabled={busy} minLength={6} placeholder="Minimum 6 characters" className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 pr-12 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]" />
+              <button type="button" disabled={busy} onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} title={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-[#BEB8AA] hover:text-[#DFBE73]">
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
@@ -147,7 +152,7 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
             disabled={busy}
             className="w-full py-2.5 border border-[#C8A24D]/50 text-[#DFBE73] text-sm font-medium hover:bg-[#C8A24D]/10 transition-colors disabled:opacity-60 cursor-pointer"
           >
-            {mode === 'signin' ? 'Sign In with Email' : 'Create Account'}
+            {busy ? <span className="inline-flex items-center justify-center gap-2"><LoaderCircle className="w-4 h-4 animate-spin" /> {mode === 'signin' ? 'Signing in…' : 'Creating account…'}</span> : mode === 'signin' ? 'Sign In with Email' : 'Create Account'}
           </button>
         </form>
       </div>
