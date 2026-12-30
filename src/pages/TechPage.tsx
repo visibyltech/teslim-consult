@@ -1,3 +1,4 @@
+import { DivisionListings } from '../components/DivisionListings';
 import { useState } from 'react';
 import { CheckCircle2, AlertCircle, Cpu } from 'lucide-react';
 import { MEDIA, VISIBYL_PACKAGES, VISIBYL_SECTORS } from '../data/catalog';
@@ -87,6 +88,8 @@ export function TechPage({ user, onRequireAuth, onOpenPayment, onStartFinancing 
           </p>
         </div>
       </section>
+
+      <DivisionListings division="tech" />
 
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16">
         {/* Packages */}
