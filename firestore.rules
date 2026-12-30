@@ -494,5 +494,11 @@ service cloud.firestore {
       );
       allow delete: if isAdmin() && isValidId(notificationId);
     }
+    // Public division catalogue listings; only administrator manages content
+    match /divisionProducts/{listingId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(listingId);
+    }
+
   }
 }
