@@ -13,7 +13,7 @@ import {
 import { fetchGatewayConfig, type GatewayConfigResponse } from '../lib/payments';
 import { exportRowsToCsv, formatNaira, formatStatusLabel } from '../lib/format';
 import { DEFAULT_CMS_BLOCKS, MEDIA } from '../data/catalog';
-import type { CmsBlock, PropertyItem, RouteView, UserProfile } from '../types/domain';
+import type { CmsBlock, PropertyItem, RouteView, UserProfile } from '../types/domain';\nimport { DivisionProductsManager } from './DivisionProductsManager';
 
 type AdminTab =
   | 'overview'
@@ -27,7 +27,7 @@ type AdminTab =
   | 'tech'
   | 'enquiries'
   | 'payments'
-  | 'cms';
+  | 'cms'\n  | 'divisionProducts';
 
 interface AdminPageProps {
   user: UserProfile | null;
@@ -227,7 +227,7 @@ export function AdminPage({
     { id: 'tech', label: `Tech Orders (${techOrders.length})` },
     { id: 'enquiries', label: `Enquiries (${enquiries.length})` },
     { id: 'payments', label: `Payments (${payments.length})` },
-    { id: 'cms', label: 'CMS' },
+    { id: 'cms', label: 'CMS' },\n    { id: 'divisionProducts', label: 'Division Listings' },
   ];
 
   return (
@@ -712,7 +712,7 @@ export function AdminPage({
           </div>
         )}
 
-        {tab === 'cms' && (
+        {tab === 'divisionProducts' && <DivisionProductsManager />}\n\n        {tab === 'cms' && (
           <form onSubmit={handleSaveCms} className="max-w-2xl bg-[#0E0E0E] border border-[#C8A24D]/30 p-7 space-y-4">
             <h2 className="font-display text-3xl text-[#F6F4EE]">Site Content Manager (CMS)</h2>
             <div>
