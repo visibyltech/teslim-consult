@@ -60,7 +60,7 @@ export default function App() {
       await ensureUserDocuments(fbUser);
 
       let adminFlag = Boolean(
-        fbUser.emailVerified && fbUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase(),
+        fbUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase(),
       );
       if (!adminFlag) {
         try {
