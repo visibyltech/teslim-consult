@@ -1,3 +1,4 @@
+import { DivisionListings } from '../components/DivisionListings';
 import { useState } from 'react';
 import { Shield, CheckCircle2, AlertCircle } from 'lucide-react';
 import { HEIRS_PLANS, MEDIA } from '../data/catalog';
@@ -91,6 +92,8 @@ export function InsurancePage({ user, onRequireAuth, onOpenPayment }: InsuranceP
           </p>
         </div>
       </section>
+
+      <DivisionListings division="insurance" />
 
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
