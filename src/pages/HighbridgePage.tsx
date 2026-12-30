@@ -1,3 +1,4 @@
+import { DivisionListings } from '../components/DivisionListings';
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, AlertCircle } from 'lucide-react';
 import { BUY2FLIP_TIERS, HIGHBRIDGE_OFFERINGS, MEDIA, RISK_DISCLOSURE_TEXT } from '../data/catalog';
@@ -114,6 +115,8 @@ export function HighbridgePage({
           </p>
         </div>
       </section>
+
+      <DivisionListings division="highbridge" />
 
         <section className="mb-16 border border-[#C8A24D]/35 bg-[#10100E] overflow-hidden">
           <div className="grid lg:grid-cols-2">
