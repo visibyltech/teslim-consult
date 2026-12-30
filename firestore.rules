@@ -35,7 +35,7 @@ service cloud.firestore {
     function isAdmin() {
       return isSignedIn() && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        (request.auth.token.email_verified == true && request.auth.token.email == 'usitakatelvin@gmail.com')
+        (request.auth.token.email_verified == true && request.auth.token.email == 'cosanostra.teslimbabalola@gmail.com')
       );
     }
 
