@@ -416,13 +416,12 @@ export async function loadPublicCatalog(): Promise<{
   properties: PropertyItem[];
   cmsBlocks: Record<string, CmsBlock>;
 }> {
-  let properties: PropertyItem[] = BRIT_PROPERTIES;
+  let properties: PropertyItem[] = [];
   const cmsBlocks: Record<string, CmsBlock> = { ...DEFAULT_CMS_BLOCKS };
 
   try {
     const propSnap = await getDocs(query(collection(db, 'properties'), limit(40)));
-    if (!propSnap.empty) {
-      properties = propSnap.docs.map((d) => {
+    properties = propSnap.docs.map((d) => {
         const data = d.data() as Record<string, unknown>;
         const fallback = BRIT_PROPERTIES.find((p) => p.id === d.id);
         return {
@@ -444,7 +443,7 @@ export async function loadPublicCatalog(): Promise<{
           gallery: fallback?.gallery || [String(data.imageUrl || BRIT_PROPERTIES[0].imageUrl)],
         };
       });
-    }
+
   } catch {
     // Use bundled catalog defaults gracefully before admin seeds Firestore.
   }
