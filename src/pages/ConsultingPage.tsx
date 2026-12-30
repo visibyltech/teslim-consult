@@ -1,3 +1,4 @@
+import { DivisionListings } from '../components/DivisionListings';
 import { useState } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { CONSULTING_DISCIPLINES, MEDIA } from '../data/catalog';
@@ -74,6 +75,8 @@ export function ConsultingPage({ user }: ConsultingPageProps) {
           </p>
         </div>
       </section>
+
+      <DivisionListings division="consulting" />
 
       <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
