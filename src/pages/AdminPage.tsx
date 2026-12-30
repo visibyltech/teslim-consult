@@ -140,7 +140,7 @@ export function AdminPage({
         <div className="max-w-md bg-[#0E0E0E] border border-[#C8A24D]/30 p-8 text-center">
           <h1 className="font-display text-3xl text-[#F6F4EE] mb-3">Administrator Access Required</h1>
           <p className="text-sm text-[#BEB8AA] mb-6">
-            This console is restricted strictly to verified administrator accounts.
+            This console is restricted to administrator accounts.
           </p>
           <button
             onClick={() => onNavigate('portal')}
@@ -159,7 +159,7 @@ export function AdminPage({
     try {
       await adminSeedCatalogAndCms();
       onRefreshCatalog();
-      setNotice('Brit Properties catalogue and default CMS content seeded into Firestore.');
+      setNotice('Default catalogue and website content restored.');
     } catch (err) {
       setNotice(err instanceof Error ? err.message : 'Seeding failed.');
     } finally {
@@ -250,7 +250,7 @@ export function AdminPage({
           <div>
             <p className="text-xs text-[#C8A24D] tracking-[0.2em] uppercase mb-2">Role-Based Admin Console</p>
             <h1 className="font-display text-4xl text-[#F6F4EE]">Teslim Cosanostra Operations</h1>
-            <p className="text-xs text-[#BEB8AA] mt-1">Signed in as verified admin: {user.email}</p>
+            <p className="text-xs text-[#BEB8AA] mt-1">Administrator account: {user.email}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <button
@@ -312,13 +312,13 @@ export function AdminPage({
               <div className="bg-[#0E0E0E] border border-white/10 p-6 space-y-3">
                 <h2 className="font-display text-2xl text-[#F6F4EE]">Payment Gateway Status</h2>
                 <p className="text-xs text-[#BEB8AA]">
-                  Paystack: <span className="text-[#DFBE73]">{gatewayCfg?.paystackConfigured ? 'Configured' : 'Requires PAYSTACK_SECRET_KEY'}</span>
+                  Paystack: <span className="text-[#DFBE73]">{gatewayCfg?.paystackConfigured ? 'Active' : 'Not connected'}</span>
                 </p>
                 <p className="text-xs text-[#BEB8AA]">
-                  Flutterwave: <span className="text-[#DFBE73]">{gatewayCfg?.flutterwaveConfigured ? 'Configured' : 'Requires FLUTTERWAVE_SECRET_KEY & WEBHOOK_HASH'}</span>
+                  Flutterwave: <span className="text-[#DFBE73]">{gatewayCfg?.flutterwaveConfigured ? 'Active' : 'Not connected'}</span>
                 </p>
                 <p className="text-[11px] text-[#BEB8AA]/80 pt-2">
-                  Configure gateway keys under Settings → Secrets. Webhooks verify HMAC SHA-512 (Paystack) and verif-hash (Flutterwave) server-side.
+                  Payments are securely processed through our payment partners.
                 </p>
               </div>
 
@@ -443,7 +443,7 @@ export function AdminPage({
                 className="w-full bg-[#151515] border border-white/15 px-3 py-2 text-xs text-[#F6F4EE]"
               />
               <button type="submit" className="w-full gold-button py-2.5 text-xs font-semibold rounded-sm cursor-pointer">
-                Save Property to Firestore
+                Save Property
               </button>
             </form>
 
