@@ -78,7 +78,13 @@ export function handleFirestoreError(
     path,
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+  const code = (error as { code?: string } | null)?.code || '';
+  const friendly = code === 'permission-denied'
+    ? 'Access is blocked by the current account permissions. Please check the administrator access settings.'
+    : code === 'unavailable'
+      ? 'The service is temporarily unavailable. Please try again.'
+      : 'We could not complete this request. Please try again or contact support.';
+  throw new Error(friendly);
 }
 
 export async function testConnection(): Promise<boolean> {
