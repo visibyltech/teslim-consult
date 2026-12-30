@@ -102,4 +102,4 @@ export const FIELD_LIMITS = {
   idPattern: /^[a-zA-Z0-9_-]+$/,
 } as const;
 
-export const ADMIN_EMAIL = 'usitakatelvin@gmail.com';
+export const ADMIN_EMAIL = 'cosanostra.teslimbabalola@gmail.com';
