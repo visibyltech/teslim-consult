@@ -83,22 +83,6 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleGoogle}
-          disabled={busy}
-          className="w-full gold-button py-3 px-4 text-sm font-semibold rounded-sm mb-5 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-        >
-          <ShieldCheck className="w-4 h-4" />
-          <span>{busy ? 'Connecting...' : 'Continue with Google'}</span>
-        </button>
-
-        <div className="flex items-center gap-3 mb-5">
-          <div className="h-px flex-1 bg-white/10" />
-          <span className="text-[11px] text-[#BEB8AA]">or with email</span>
-          <div className="h-px flex-1 bg-white/10" />
-        </div>
-
         <div className="flex gap-1 p-1 bg-[#171717] mb-4">
           <button
             type="button"
@@ -143,128 +127,29 @@ export function AuthModal({ open, onClose, onSuccess, reason }: AuthModalProps) 
           </div>
           <div>
             <label className="block text-xs text-[#BEB8AA] mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={6}
-              placeholder="Minimum 6 characters"
-              className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
-            />
-          </div>
-
-          {error && (
-            <div className="flex items-start gap-2 p-3 bg-red-950/50 border border-red-500/30 text-xs text-red-200 leading-relaxed">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-300" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full py-2.5 border border-[#C8A24D]/50 text-[#DFBE73] text-sm font-medium hover:bg-[#C8A24D]/10 transition-colors disabled:opacity-60 cursor-pointer"
-          >
-            {mode === 'signin' ? 'Sign In with Email' : 'Create Account'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-}        <div className="flex gap-1 p-1 bg-[#171717] mb-4">
-          <button
-            type="button"
-            onClick={() => { setMode('signin'); setError(''); }}
-            className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${mode === 'signin' ? 'bg-[#070707] text-[#DFBE73]' : 'text-[#BEB8AA] hover:text-[#F6F4EE]'}`}
-          >
-            Sign In
-          </button>
-          <button
-            type="button"
-            onClick={() => { setMode('register'); setError(''); }}
-            className={`flex-1 py-2 text-xs font-medium transition-colors cursor-pointer ${mode === 'register' ? 'bg-[#070707] text-[#DFBE73]' : 'text-[#BEB8AA] hover:text-[#F6F4EE]'}`}
-          >
-            Register
-          </button>
-        </div>
-
-        <form onSubmit={handleEmailSubmit} className="space-y-3.5">
-          {mode === 'register' && (
-            <div>
-              <label className="block text-xs text-[#BEB8AA] mb-1">Full Name</label>
-              <input
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-                placeholder="Adaeze Okafor"
-                className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
-              />
-            </div>
-          )}
-          <div>
-            <label className="block text-xs text-[#BEB8AA] mb-1">Email Address</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="name@company.com"
-              className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-[#BEB8AA] mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={6}
-              placeholder="Minimum 6 characters"
-              className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
-            />
-          </div>
-
-          {error && (
-            <div className="flex items-start gap-2 p-3 bg-red-950/50 border border-red-500/30 text-xs text-red-200 leading-relaxed">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-300" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full py-2.5 border border-[#C8A24D]/50 text-[#DFBE73] text-sm font-medium hover:bg-[#C8A24D]/10 transition-colors disabled:opacity-60 cursor-pointer"
-          >
-            {mode === 'signin' ? 'Sign In with Email' : 'Create Account'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-}          <div>
-            <label className="block text-xs text-[#BEB8AA] mb-1">Password</label>
             <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                minLength={6}
-                placeholder="Minimum 6 characters"
-                className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 pr-12 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((visible) => !visible)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                title={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#BEB8AA] hover:text-[#DFBE73]"
-              >
+              <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} placeholder="Minimum 6 characters" className="w-full bg-[#151515] border border-white/15 px-3.5 py-2.5 pr-12 text-sm text-[#F6F4EE] focus:outline-none focus:border-[#C8A24D]" />
+              <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'} title={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-[#BEB8AA] hover:text-[#DFBE73]">
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
           </div>
+
+          {error && (
+            <div className="flex items-start gap-2 p-3 bg-red-950/50 border border-red-500/30 text-xs text-red-200 leading-relaxed">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-300" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full py-2.5 border border-[#C8A24D]/50 text-[#DFBE73] text-sm font-medium hover:bg-[#C8A24D]/10 transition-colors disabled:opacity-60 cursor-pointer"
+          >
+            {mode === 'signin' ? 'Sign In with Email' : 'Create Account'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
