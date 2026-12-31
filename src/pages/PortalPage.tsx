@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { LogOut, RefreshCw, ShieldCheck, CheckCircle2, Receipt } from 'lucide-react';
 import {
   cancelOwnReservation,
@@ -14,6 +16,7 @@ import type { PaymentModalRequest } from '../components/PaymentModal';
 
 type PortalTab =
   | 'overview'
+  | 'wallet-profile'
   | 'reservations'
   | 'investments'
   | 'insurance'
@@ -58,6 +61,8 @@ export function PortalPage({
 
   const [activePlanId, setActivePlanId] = useState<string | null>(null);
   const [ledgerRows, setLedgerRows] = useState<DocRow[]>([]);
+  const [profile, setProfile] = useState({ displayName: user?.displayName || '', email: user?.email || '', phone: '', address: '', company: '' });
+  const [profileBusy, setProfileBusy] = useState(false);
 
   const loadAll = useCallback(async () => {
     if (!user) return;
@@ -92,6 +97,20 @@ export function PortalPage({
   useEffect(() => {
     void loadAll();
   }, [loadAll, refreshTick]);
+
+  useEffect(() => {
+    if (!user) return;
+    setProfile((p) => ({ ...p, displayName: user.displayName, email: user.email || '' }));
+    void getDoc(doc(db, 'users', user.uid, 'private', 'info')).then((snap) => {
+      if (snap.exists()) setProfile((p) => ({ ...p, phone: String(snap.data().phone || ''), address: String(snap.data().address || ''), company: String(snap.data().company || '') }));
+    }).catch((e) => setError(e instanceof Error ? e.message : 'Unable to load profile details.'));
+  }, [user]);
+
+  async function saveProfile(e: React.FormEvent) {
+    e.preventDefault(); if (!user) return; setProfileBusy(true); setNotice('');
+    try { await setDoc(doc(db, 'users', user.uid, 'private', 'info'), { uid: user.uid, email: profile.email.trim().slice(0,160), phone: profile.phone.trim().slice(0,40), address: profile.address.trim().slice(0,300), company: profile.company.trim().slice(0,160), updatedAt: serverTimestamp() }, { merge: true }); setNotice('Profile details saved.'); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Unable to save profile.'); } finally { setProfileBusy(false); }
+  }
 
   async function openLedger(planId: string) {
     if (!user) return;
@@ -150,6 +169,7 @@ export function PortalPage({
 
   const tabs: { id: PortalTab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
+    { id: 'wallet-profile', label: 'Wallet & Profile' },
     { id: 'reservations', label: 'Properties', count: reservations.length },
     { id: 'investments', label: 'Highbridge', count: investments.length },
     { id: 'insurance', label: 'Insurance', count: insuranceApps.length },
@@ -263,6 +283,30 @@ export function PortalPage({
                 <p className="text-xs text-[#BEB8AA]">Review advertised tiers & mandatory disclosures.</p>
               </button>
             </div>
+          </div>
+        )}
+
+        {/* Wallet & Profile */}
+        {tab === 'wallet-profile' && (
+          <div className="space-y-8">
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="bg-[#0E0E0E] border border-[#C8A24D]/30 p-6"><p className="text-xs text-[#BEB8AA]">Pay Small Small Paid-to-Date</p><p className="font-mono text-2xl text-[#DFBE73] mt-2">{formatNaira(plans.reduce((sum,p)=>sum+Number(p.paidAmount||0),0))}</p></div>
+              <div className="bg-[#0E0E0E] border border-white/10 p-6"><p className="text-xs text-[#BEB8AA]">Outstanding Installment Balance</p><p className="font-mono text-2xl text-[#DFBE73] mt-2">{formatNaira(totalBalance)}</p></div>
+              <div className="bg-[#0E0E0E] border border-white/10 p-6"><p className="text-xs text-[#BEB8AA]">Payment Records</p><p className="font-mono text-2xl text-[#DFBE73] mt-2">{payments.length}</p><p className="text-xs text-[#BEB8AA] mt-2">Payment history and receipts</p></div>
+            </section>
+            <p className="text-xs text-[#BEB8AA]">This account summary tracks recorded payments and installment balances. It is not a withdrawable cash balance.</p>
+            <form onSubmit={saveProfile} className="bg-[#0E0E0E] border border-[#C8A24D]/30 p-6 space-y-4">
+              <h2 className="font-display text-3xl">Your Profile</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="text-xs text-[#BEB8AA]">Full name<input required value={profile.displayName} onChange={e=>setProfile({...profile,displayName:e.target.value})} className="block w-full mt-1 bg-[#151515] border border-white/15 p-3 text-sm text-white"/></label>
+                <label className="text-xs text-[#BEB8AA]">Email<input readOnly value={profile.email} className="block w-full mt-1 bg-[#151515] border border-white/15 p-3 text-sm text-white"/></label>
+                <label className="text-xs text-[#BEB8AA]">Phone<input value={profile.phone} onChange={e=>setProfile({...profile,phone:e.target.value})} className="block w-full mt-1 bg-[#151515] border border-white/15 p-3 text-sm text-white"/></label>
+                <label className="text-xs text-[#BEB8AA]">Company (optional)<input value={profile.company} onChange={e=>setProfile({...profile,company:e.target.value})} className="block w-full mt-1 bg-[#151515] border border-white/15 p-3 text-sm text-white"/></label>
+              </div>
+              <label className="text-xs text-[#BEB8AA]">Address<textarea rows={3} value={profile.address} onChange={e=>setProfile({...profile,address:e.target.value})} className="block w-full mt-1 bg-[#151515] border border-white/15 p-3 text-sm text-white"/></label>
+              <button disabled={profileBusy} className="gold-button w-full p-3">{profileBusy?'Saving…':'Save Profile'}</button>
+            </form>
+            <button onClick={()=>setTab('installments')} className="gold-button px-5 py-3">View Pay Small Small Plans & Ledger</button>
           </div>
         )}
 
