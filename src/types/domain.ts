@@ -6,6 +6,7 @@ export type RouteView =
   | 'highbridge'
   | 'insurance'
   | 'tech'
+  | 'leisure'
   | 'financing'
   | 'contact'
   | 'portal'
