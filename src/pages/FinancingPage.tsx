@@ -127,7 +127,7 @@ export function FinancingPage({
       });
       setPssFeedback({
         type: 'ok',
-        text: `Pay Small Small plan created (Ref: ${planId}) with ${safeCount} ${frequency} ledger entries. Complete your deposit via Paystack or Flutterwave to begin verification.`,
+        text: `Pay Small Small plan created (Ref: ${planId}) with ${safeCount} ${frequency} ledger entries. Complete your deposit securely through Paystack to begin payment confirmation.`,
         planId,
       });
     } catch (err) {
@@ -181,7 +181,7 @@ export function FinancingPage({
             <form onSubmit={submitPss} className="lg:col-span-6 bg-[#0E0E0E] border border-[#C8A24D]/30 p-7 space-y-4">
               <h2 className="font-display text-3xl text-[#F6F4EE] mb-1">Configure Pay Small Small Plan</h2>
               <p className="text-xs text-[#BEB8AA] mb-4">
-                Set your target item, initial deposit, payment frequency, and number of installments. Every payment is recorded in your Firestore ledger with receipts.
+                Set your target item, initial deposit, payment frequency, and number of installments. Every payment is tracked in your account ledger with receipts.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -232,7 +232,7 @@ export function FinancingPage({
                     min={5000}
                     step={5000}
                     value={totalAmount}
-                    onChange={(e) => setTotalAmount(Math.max(5000, Number(e.target.value) || 0))}
+                    onChange={(e) => setTotalAmount(Number(e.target.value) || 0)}
                     className="w-full bg-[#151515] border border-white/15 px-3 py-2 text-sm font-mono text-[#F6F4EE] tabular-nums"
                   />
                 </div>
@@ -242,9 +242,9 @@ export function FinancingPage({
                     type="number"
                     min={0}
                     max={totalAmount}
-                    step={5000}
+                    step={1}
                     value={depositAmount}
-                    onChange={(e) => setDepositAmount(Math.max(0, Number(e.target.value) || 0))}
+                    onChange={(e) => setDepositAmount(Number(e.target.value) || 0)}
                     className="w-full bg-[#151515] border border-white/15 px-3 py-2 text-sm font-mono text-[#F6F4EE] tabular-nums"
                   />
                 </div>
@@ -255,7 +255,7 @@ export function FinancingPage({
                     min={1}
                     max={36}
                     value={installmentCount}
-                    onChange={(e) => setInstallmentCount(Math.max(1, Math.min(36, Number(e.target.value) || 1)))}
+                    onChange={(e) => setInstallmentCount(Number(e.target.value) || 0)}
                     className="w-full bg-[#151515] border border-white/15 px-3 py-2 text-sm font-mono text-[#F6F4EE] tabular-nums"
                   />
                 </div>
