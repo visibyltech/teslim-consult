@@ -172,7 +172,7 @@ export default function App() {
                 onOpenPayment={(req) => setPaymentRequest(req)}
               />
             )}
-            {route === 'leisure' && <LeisurePage onNavigate={navigate} />}
+            {route === 'leisure' && <LeisurePage onNavigate={navigate} onStartFinancing={handleStartFinancing} />}
             {route === 'tech' && (
               <TechPage
                 user={user}
