@@ -18,6 +18,7 @@ import { PropertiesPage } from './pages/PropertiesPage';
 import { HighbridgePage } from './pages/HighbridgePage';
 import { InsurancePage } from './pages/InsurancePage';
 import { TechPage } from './pages/TechPage';
+import { LeisurePage } from './pages/LeisurePage';
 import { FinancingPage } from './pages/FinancingPage';
 import { ContactPage } from './pages/ContactPage';
 import { PortalPage } from './pages/PortalPage';
@@ -171,6 +172,7 @@ export default function App() {
                 onOpenPayment={(req) => setPaymentRequest(req)}
               />
             )}
+            {route === 'leisure' && <LeisurePage onNavigate={navigate} />}
             {route === 'tech' && (
               <TechPage
                 user={user}
