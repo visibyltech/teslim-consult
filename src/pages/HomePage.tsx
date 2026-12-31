@@ -20,6 +20,7 @@ const divisions = [
   { no: '03', title: 'Highbridge Group', eyebrow: 'Development & Investment', text: 'Commercial property, Buy2Flip opportunities and mixed-use developments.', image: MEDIA.highbridgeTwinGate, route: 'highbridge' as RouteView, icon: Landmark, action: 'View investments' },
   { no: '04', title: 'Heirs Insurance', eyebrow: 'Protection & Financial Plans', text: 'Explore family, medical, savings-linked and comprehensive motor protection.', image: MEDIA.heirsProtection, route: 'insurance' as RouteView, icon: Shield, action: 'Explore insurance' },
   { no: '05', title: 'Visibyl Technologies', eyebrow: 'Digital Business Solutions', text: 'Websites, customer portals, payment integrations and business automation.', image: MEDIA.visibylStudio, route: 'tech' as RouteView, icon: Cpu, action: 'Explore technology' },
+  { no: '06', title: 'Cosanostra Leisure', eyebrow: 'Tattoo Art & Fitness', text: 'Personal storytelling through tattoo artistry, and guided fitness for stronger, healthier living.', image: MEDIA.heroExecutive, route: 'leisure' as RouteView, icon: BriefcaseBusiness, action: 'Explore leisure' },
 ];
 
 export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }: HomePageProps) {
@@ -56,7 +57,7 @@ export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }
 
       <section className="border-b border-white/10 bg-[#10100E]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[['05','Core Business Divisions'],['06','Brit Properties Estates'],['22','Visibyl Industry Sectors'],['02','Flexible Payment Options']].map(([n,label]) => (
+          {[['06','Core Business Divisions'],['06','Brit Properties Estates'],['22','Visibyl Industry Sectors'],['02','Flexible Payment Options']].map(([n,label]) => (
             <div key={label} className="flex items-center gap-3 sm:gap-4"><span className="font-display text-3xl sm:text-4xl gold-gradient-text">{n}</span><span className="text-xs sm:text-sm text-[#C8C1B4] leading-snug">{label}</span></div>
           ))}
         </div>
@@ -65,7 +66,7 @@ export function HomePage({ properties, cmsBlocks, onNavigate, onSelectProperty }
       <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex items-end justify-between gap-5 mb-8">
-            <div><p className="text-[10px] sm:text-xs tracking-[.22em] uppercase text-[#DFBE73] mb-3">One strategic desk · Five business divisions</p><h2 className="font-display text-3xl sm:text-5xl text-[#F8F5EC]">Explore Our Businesses</h2><p className="text-sm text-[#BEB8AA] mt-3 max-w-xl">Specialist services and opportunities, connected by one vision for growth.</p></div>
+            <div><p className="text-[10px] sm:text-xs tracking-[.22em] uppercase text-[#DFBE73] mb-3">One strategic desk · Six business divisions</p><h2 className="font-display text-3xl sm:text-5xl text-[#F8F5EC]">Explore Our Businesses</h2><p className="text-sm text-[#BEB8AA] mt-3 max-w-xl">Specialist services and opportunities, connected by one vision for growth.</p></div>
             <button onClick={() => onNavigate('about')} className="hidden sm:inline-flex text-sm text-[#DFBE73] items-center gap-2 hover:text-white whitespace-nowrap cursor-pointer">All businesses <ArrowRight className="w-4 h-4" /></button>
           </div>
           <div className="flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory business-carousel">
