@@ -108,7 +108,7 @@ export function PortalPage({
 
   async function saveProfile(e: React.FormEvent) {
     e.preventDefault(); if (!user) return; setProfileBusy(true); setNotice('');
-    try { await setDoc(doc(db, 'users', user.uid, 'private', 'info'), { uid: user.uid, email: profile.email.trim().slice(0,160), phone: profile.phone.trim().slice(0,40), address: profile.address.trim().slice(0,300), company: profile.company.trim().slice(0,160), updatedAt: serverTimestamp() }, { merge: true }); setNotice('Profile details saved.'); }
+    try { await setDoc(doc(db, 'users', user.uid), { displayName: profile.displayName.trim().slice(0,120), updatedAt: serverTimestamp() }, { merge: true }); await setDoc(doc(db, 'users', user.uid, 'private', 'info'), { uid: user.uid, email: profile.email.trim().slice(0,160), phone: profile.phone.trim().slice(0,40), address: profile.address.trim().slice(0,300), company: profile.company.trim().slice(0,160), updatedAt: serverTimestamp() }, { merge: true }); setNotice('Profile details saved.'); }
     catch (e) { setError(e instanceof Error ? e.message : 'Unable to save profile.'); } finally { setProfileBusy(false); }
   }
 
