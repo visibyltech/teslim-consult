@@ -17,6 +17,7 @@ const PRIMARY_LINKS: { label: string; route: RouteView }[] = [
   { label: 'Highbridge', route: 'highbridge' },
   { label: 'Insurance', route: 'insurance' },
   { label: 'Tech', route: 'tech' },
+  { label: 'Leisure', route: 'leisure' },
 ];
 
 const MOBILE_ALL_LINKS: { label: string; route: RouteView }[] = [
@@ -27,6 +28,7 @@ const MOBILE_ALL_LINKS: { label: string; route: RouteView }[] = [
   { label: 'Highbridge Group', route: 'highbridge' },
   { label: 'Heirs Insurance', route: 'insurance' },
   { label: 'Visibyl Technologies', route: 'tech' },
+  { label: 'Cosanostra Leisure', route: 'leisure' },
   { label: 'BNPL & Pay Small Small', route: 'financing' },
   { label: 'Contact', route: 'contact' },
 ];
