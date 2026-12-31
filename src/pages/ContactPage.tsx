@@ -145,6 +145,8 @@ export function ContactPage({ user }: ContactPageProps) {
                 <option value="Heirs Insurance">Heirs Insurance</option>
                 <option value="Visibyl Technologies">Visibyl Technologies</option>
                 <option value="BNPL / Pay Small Small">BNPL / Pay Small Small</option>
+                <option value="Cosanostrainks Tattoo Parlor">Cosanostrainks Tattoo Parlor</option>
+                <option value="Cosanostrafitness">Cosanostrafitness</option>
               </select>
             </div>
           </div>
